@@ -50,8 +50,10 @@ export function useImagePlacements() {
 
   // Subscribe to realtime updates
   useEffect(() => {
+    // Several components use this hook at once. Sharing one channel name made them share one
+    // channel, so the first to unmount closed it for the rest (CHANNEL_ERROR in the console).
     const channel = supabase
-      .channel('image-placements-realtime')
+      .channel(`image-placements-realtime-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {
