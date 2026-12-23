@@ -39,6 +39,12 @@ export function Footer() {
             >
               Terms
             </NavLink>
+            <span className="text-sm text-muted-foreground">
+              Built by{" "}
+              <a href="https://tarvit.com/digital-assets/" className="hover:text-foreground transition-colors">
+                Colin Wynd
+              </a>
+            </span>
           </nav>
         </div>
       </div>
